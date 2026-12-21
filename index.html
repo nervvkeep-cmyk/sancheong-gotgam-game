@@ -1366,7 +1366,7 @@
     var logoImg = document.getElementById("festLogo");
     var fontWait = (document.fonts && document.fonts.load)
       ? Promise.all([
-          document.fonts.load('700 186px Galmuri11'),
+          document.fonts.load('700 150px Galmuri11'),
           document.fonts.load('700 116px Galmuri11'),
           document.fonts.load('700 40px Galmuri11')
         ]).catch(function(){})
@@ -1504,20 +1504,20 @@
       c.restore();
 
       /* 상단 로고 간판 (흰 글씨 로고라 어두운 플래크 위에) */
-      rrPath(c, 186, 84, 708, 156, 34);
+      rrPath(c, 311, 78, 458, 116, 28);
       c.fillStyle = "rgba(74,36,8,.28)"; c.fill();
-      var plaqueGrad = c.createLinearGradient(0, 76, 0, 232);
+      var plaqueGrad = c.createLinearGradient(0, 70, 0, 186);
       plaqueGrad.addColorStop(0, "#3a2140"); plaqueGrad.addColorStop(1, "#241631");
-      rrPath(c, 180, 76, 720, 156, 34);
+      rrPath(c, 305, 70, 470, 116, 28);
       c.fillStyle = plaqueGrad; c.fill();
       c.lineWidth = 5; c.strokeStyle = "rgba(255,243,214,.55)"; c.stroke();
-      rrPath(c, 194, 90, 692, 128, 26);
+      rrPath(c, 318, 83, 444, 90, 21);
       c.lineWidth = 3; c.setLineDash([4, 10]);
       c.strokeStyle = "rgba(255,243,214,.3)"; c.stroke(); c.setLineDash([]);
       if(logo){
-        var lw = 636, lh = lw * logo.naturalHeight / logo.naturalWidth;
+        var lw = 408, lh = lw * logo.naturalHeight / logo.naturalWidth;
         c.imageSmoothingEnabled = true;
-        c.drawImage(logo, 540 - lw / 2, 154 - lh / 2, lw, lh);
+        c.drawImage(logo, 540 - lw / 2, 128 - lh / 2, lw, lh);
       }
 
       /* 타이틀 */
@@ -1529,9 +1529,9 @@
         c.font = "700 " + titleSize + "px " + FONT;
       }
       c.lineWidth = 16; c.strokeStyle = "#fff6e5"; c.lineJoin = "round";
-      c.strokeText(title, 540, 356);
-      c.fillStyle = DEEP; c.fillText(title, 546, 363);
-      c.fillStyle = ORANGE; c.fillText(title, 540, 356);
+      c.strokeText(title, 540, 344);
+      c.fillStyle = DEEP; c.fillText(title, 546, 351);
+      c.fillStyle = ORANGE; c.fillText(title, 540, 344);
 
       /* 중앙의 산이 — 하트 눈으로 크게 */
       if(sani){
@@ -1545,59 +1545,59 @@
       }
 
       /* 핵심 숫자: 달린 거리 */
-      c.font = "700 40px " + FONT; c.fillStyle = GREEN;
-      c.fillText("달린 거리", 540, 914);
+      c.font = "700 38px " + FONT; c.fillStyle = GREEN;
+      c.fillText("달린 거리", 540, 916);
       c.strokeStyle = "rgba(47,143,87,.5)"; c.lineWidth = 4; c.lineCap = "round";
       c.beginPath();
-      c.moveTo(318, 900); c.lineTo(434, 900);
-      c.moveTo(646, 900); c.lineTo(762, 900);
+      c.moveTo(322, 902); c.lineTo(436, 902);
+      c.moveTo(644, 902); c.lineTo(758, 902);
       c.stroke();
-      drawGotgamIcon(c, 282, 900, 4);
-      if(!rec.isBest) drawGotgamIcon(c, 798, 900, 4);
+      drawGotgamIcon(c, 286, 902, 4);
+      if(!rec.isBest) drawGotgamIcon(c, 794, 902, 4);
 
-      var numText = String(rec.dist), distSize = 186, unitSize, totalW, numW;
+      var numText = String(rec.dist), distSize = 150, unitSize, totalW, numW;
       do {
         unitSize = Math.round(distSize * 0.46);
         c.font = "700 " + distSize + "px " + FONT;
         numW = c.measureText(numText).width;
         c.font = "700 " + unitSize + "px " + FONT;
         totalW = numW + 14 + c.measureText("m").width;
-        if(totalW <= 560) break;
+        if(totalW <= 520) break;
         distSize -= 8;
       } while(distSize > 72);
       var numX = 540 - totalW / 2;
       c.textAlign = "left";
       c.font = "700 " + distSize + "px " + FONT; c.fillStyle = INK;
-      c.fillText(numText, numX, 1068);
+      c.fillText(numText, numX, 1070);
       c.font = "700 " + unitSize + "px " + FONT; c.fillStyle = ORANGE;
-      c.fillText("m", numX + numW + 14, 1068);
+      c.fillText("m", numX + numW + 14, 1070);
       /* 오렌지·그린 두 톤 밑줄 */
       var barW = Math.min(420, Math.max(240, totalW * 0.78));
-      rrPath(c, 540 - barW / 2, 1088, barW * 0.7, 10, 5);
+      rrPath(c, 540 - barW / 2, 1092, barW * 0.7, 10, 5);
       c.fillStyle = ORANGE; c.fill();
-      rrPath(c, 540 - barW / 2 + barW * 0.7 + 12, 1088, barW * 0.3 - 12, 10, 5);
+      rrPath(c, 540 - barW / 2 + barW * 0.7 + 12, 1092, barW * 0.3 - 12, 10, 5);
       c.fillStyle = GREEN; c.fill();
 
       /* 보조 기록: 모은 곶감 / 최고 기록 */
       c.strokeStyle = "rgba(122,59,16,.18)"; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(540, 1130); c.lineTo(540, 1226); c.stroke();
+      c.beginPath(); c.moveTo(540, 1128); c.lineTo(540, 1216); c.stroke();
       function statColumn(cx, label, value, unit, drawIcon){
-        c.font = "700 34px " + FONT;
+        c.font = "700 32px " + FONT;
         var labelW = c.measureText(label).width;
         var groupX = cx - (48 + 14 + labelW) / 2;
-        drawIcon(groupX + 24, 1144);
+        drawIcon(groupX + 24, 1142);
         c.textAlign = "left"; c.fillStyle = MUTED;
-        c.fillText(label, groupX + 62, 1156);
-        var vSize = 62;
+        c.fillText(label, groupX + 62, 1154);
+        var vSize = 56;
         c.font = "700 " + vSize + "px " + FONT;
         var vW = c.measureText(value).width;
         c.font = "700 36px " + FONT;
         var uW = c.measureText(unit).width;
         var vx = cx - (vW + 8 + uW) / 2;
         c.font = "700 " + vSize + "px " + FONT; c.fillStyle = INK;
-        c.fillText(value, vx, 1228);
+        c.fillText(value, vx, 1222);
         c.font = "700 36px " + FONT; c.fillStyle = ORANGE;
-        c.fillText(unit, vx + vW + 8, 1228);
+        c.fillText(unit, vx + vW + 8, 1222);
       }
       statColumn(315, "모은 곶감", "× " + rec.gots, "개", function(x, y){
         drawGotgamIcon(c, x, y, 4);
@@ -1618,18 +1618,18 @@
       /* 하단: 슬로건과 날짜·축제명 */
       c.textAlign = "center";
       c.font = "700 35px " + FONT; c.fillStyle = BROWN;
-      c.fillText("산이와 함께 명품 산청곶감을 모아주세요!", 540, 1268);
+      c.fillText("산이와 함께 명품 산청곶감을 모아주세요!", 540, 1266);
       var d = rec.date;
       c.font = "700 29px " + FONT; c.fillStyle = MUTED;
       c.fillText(d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() +
-        "일 · 제20회 지리산 산청곶감축제", 540, 1302);
+        "일 · 제20회 지리산 산청곶감축제", 540, 1300);
       drawGotgamIcon(c, 92, 1282, 4);
       drawGotgamIcon(c, 988, 1282, 4);
 
       /* 신기록 배지 — 거리 숫자 오른쪽에 겹치는 별 모양 도장 */
       if(rec.isBest){
         c.save();
-        c.translate(892, 962); c.rotate(-0.21);
+        c.translate(908, 972); c.rotate(-0.21);
         function burst(rOut, rIn, fill, dy){
           c.beginPath();
           for(var i = 0; i < 24; i++){
@@ -1640,17 +1640,17 @@
           }
           c.closePath(); c.fillStyle = fill; c.fill();
         }
-        burst(82, 68, "rgba(74,36,8,.3)", 8);
-        burst(82, 68, "#ff5d73", 0);
+        burst(74, 61, "rgba(74,36,8,.3)", 8);
+        burst(74, 61, "#ff5d73", 0);
         c.lineWidth = 5; c.strokeStyle = "#fff6e5"; c.stroke();
-        c.beginPath(); c.arc(0, 0, 56, 0, Math.PI * 2);
+        c.beginPath(); c.arc(0, 0, 50, 0, Math.PI * 2);
         c.lineWidth = 3; c.setLineDash([4, 8]);
         c.strokeStyle = "rgba(255,246,229,.75)"; c.stroke(); c.setLineDash([]);
         c.textAlign = "center";
-        c.font = "700 32px " + FONT; c.fillStyle = "#ffe29a";
-        c.fillText("★", 0, -14);
-        c.font = "700 42px " + FONT; c.fillStyle = "#fff6e5";
-        c.fillText("신기록!", 0, 34);
+        c.font = "700 30px " + FONT; c.fillStyle = "#ffe29a";
+        c.fillText("★", 0, -12);
+        c.font = "700 40px " + FONT; c.fillStyle = "#fff6e5";
+        c.fillText("신기록!", 0, 32);
         c.restore();
       }
 
